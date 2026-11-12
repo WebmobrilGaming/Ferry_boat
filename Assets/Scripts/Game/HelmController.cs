@@ -25,7 +25,10 @@ public class HelmController : MonoBehaviour
     {
         Act.EnableUser += EnableRoatation;
     }
-
+    private void OnDisable()
+    {
+        Act.EnableUser -= EnableRoatation;
+    }
     private void EnableRoatation(bool enable)
     {
         if (enable)

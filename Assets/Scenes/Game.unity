@@ -17173,10 +17173,10 @@ MonoBehaviour:
   enableScore: 0
   easyMaxTime: 660
   mediumMaxTime: 540
-  hardMaxTime: 420
+  hardMaxTime: 10
   isLevelFinished: 0
   _running: 0
-  isDrive: 0
+  isDrive: 1
   IsScore: 0
 --- !u!1 &1281115739
 GameObject:

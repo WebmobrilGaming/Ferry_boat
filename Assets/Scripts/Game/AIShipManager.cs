@@ -4,6 +4,7 @@ using Ferry.Ship;
 using FerryBoat.Actions;
 using Newtonsoft.Json;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -48,9 +49,9 @@ public class AIShipManager : MonoBehaviour
             DifficultyLevel.medium => 2,
             DifficultyLevel.hard =>3
         };
-
-        List<GameObject> ships = mShips.Take(count).ToList();
-        ships.ForEach(sh => sh.SetActive(true));
+        StartCoroutine(AiShipSpawnTime(count));
+        // List<GameObject> ships = mShips.Take(count).ToList();
+        // ships.ForEach(sh => sh.SetActive(true));
     }
 
     private DifficultyLevel GetDifficultyLevel()
@@ -62,5 +63,14 @@ public class AIShipManager : MonoBehaviour
             return loaded.level;
         }
         return DifficultyLevel.easy;
+    }
+    
+   IEnumerator AiShipSpawnTime(int count)  // Ai ships will start after 20 sec 
+    {   
+        
+        yield return new WaitForSecondsRealtime(1f);
+        List<GameObject> ships = mShips.Take(count).ToList();
+        ships.ForEach(sh => sh.SetActive(true));
+
     }
 }

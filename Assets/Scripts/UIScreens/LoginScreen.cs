@@ -1,3 +1,4 @@
+using DebugUtils;
 using DG.Tweening;
 using Ferry_boat.Assets.Scripts.Web;
 using GF;
@@ -36,35 +37,34 @@ namespace Ferry.Screens
         
         protected override void OnEnable()
         {
+            
+
             if (PlayerPrefs.HasKey("username"))
             {
                 DebugUtils.DevDebug.Log($"Username is available: {PlayerPrefs.GetString("username")}", DebugColor.Pink);
-
                 string username = PlayerPrefs.GetString("username");
-
-
-                SubmitPrevUser(username);
+                OnAutoLogin(username);
                // SwitchScreen(ScreenType.Home);
             }
             else
             {
                 prevUserPanel.localScale = Vector3.zero;
                 newUserPanel.localScale = Vector3.zero;
-                excalamationMark.onClick.AddListener(OnExclamationMarkClicked);
-                usernameisCaseSensitiveBox.onClick.AddListener(OnUsernameAlreadyExistBoxClicked);
-                loginContentPanel.DOScale(1, 0.5f).SetEase(Ease.OutBack);
-                newUserBtn.AddListener(null, CreateNewUser);
-                prevUserBtn.AddListener(null, LogInPreviousUser);
-                submitNewUserBtn.AddListener(null, SubmitNewUser);
-                submitPrevUserBtn.AddListener(null, () =>
-                {
-                    string prevUsername = prevUsernameInput.text.Trim();
-
-                    SubmitPrevUser(prevUsername);
-                });
-                closeNewUserPanelBtn.AddListener(null, CloseNewUserPanel);
-                closePrevUserPanelBtn.AddListener(null, ClosePrevUserPanel);
+                loginContentPanel.DOScale(1, 0.5f).SetEase(Ease.OutBack);  
             }
+            excalamationMark.onClick.AddListener(OnExclamationMarkClicked);
+            usernameisCaseSensitiveBox.onClick.AddListener(OnUsernameAlreadyExistBoxClicked);
+            newUserBtn.AddListener(null, CreateNewUser);
+            prevUserBtn.AddListener(null, LogInPreviousUser);
+            submitNewUserBtn.AddListener(null, SubmitNewUser);
+            submitPrevUserBtn.AddListener(null, () =>
+            {
+                string prevUsername = prevUsernameInput.text.Trim();
+
+                SubmitPrevUser(prevUsername);
+            });
+            closeNewUserPanelBtn.AddListener(null, CloseNewUserPanel);
+            closePrevUserPanelBtn.AddListener(null, ClosePrevUserPanel);
             OnNewUserScreenDisable();
             OnPreviousUserScreenDisable();
             submitNewUserBtn.interactable = true;
@@ -129,9 +129,38 @@ namespace Ferry.Screens
             var request = new CreatePlayer("previous", username);
             APIManager.PostAPI<UserDetails>(new RequestData(Netconfig.RequestType.LoginPlayer, request), OnLogin);
         }
+        private void OnAutoLogin(string username)
+        {
+            DevDebug.Log("Auto Login Called",DebugColor.Green);
+            var request = new CreatePlayer("previous", username);
+            APIManager.PostAPI<UserDetails>(new RequestData(Netconfig.RequestType.LoginPlayer, request), AutoLoginResponse);
+        }
+
+        private void AutoLoginResponse(UserDetails details, GF.Response response)
+        {
+            if (details.success)
+            {
+                UserDataManager.Instance.SignIn(details);
+                PlayerPrefs.SetString("username", details.data.username);
+                SwitchScreen(ScreenType.Home);
+            }
+            else
+            {
+                Debug.LogWarning("User Not Found In Database");
+                PlayerPrefs.DeleteAll();
+                prevUserPanel.localScale = Vector3.zero;
+                newUserPanel.localScale = Vector3.zero;
+                loginContentPanel.DOScale(1, 0.5f).SetEase(Ease.OutBack);
+                OnNewUserScreenDisable();
+                OnPreviousUserScreenDisable();
+                submitNewUserBtn.interactable = true;
+                submitPrevUserBtn.interactable = true;
+            }
+        }
 
         private void OnLogin(UserDetails details,GF.Response response)
         {
+          
             if (details.success)
             {
                 UserDataManager.Instance.SignIn(details);
@@ -140,6 +169,7 @@ namespace Ferry.Screens
             }
             else
             {
+                //PlayerPrefs.DeleteAll();
                 string prevUsername = prevUsernameInput.text.Trim();
                 prevUserDontExistTxt.text="User Doesn't exist";
                 submitPrevUserBtn.interactable = true;
@@ -147,6 +177,7 @@ namespace Ferry.Screens
                 // var request = new CreatePlayer("new", prevUsername, $"New player{UnityEngine.Random.Range(0, 999)}", $"wos{UnityEngine.Random.Range(0, 999)}");
                 // APIManager.PostAPI<UserDetails>(new RequestData(Netconfig.RequestType.CreatePlayer, request), OnReceivedNewUser);
             }
+           
         }
 
         private void SubmitNewUser()

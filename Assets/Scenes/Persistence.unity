@@ -1590,7 +1590,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00012207031, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -37.647, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1009998716
@@ -1713,7 +1713,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 10.646362, y: 254.32953}
+  m_AnchoredPosition: {x: 10.64624, y: 254.32959}
   m_SizeDelta: {x: -1071.293, y: -1493.823}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1148082725
@@ -2490,7 +2490,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: -1.0373535}
+  m_AnchoredPosition: {x: 0, y: -1.0373535}
   m_SizeDelta: {x: -4.06604, y: -6.7830048}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1563765366
@@ -2701,13 +2701,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3825868456557114661, guid: e3fe794bbdd3f1746875485e9ae0192e, type: 3}
+    - target: {fileID: 8383201402654282956, guid: e3fe794bbdd3f1746875485e9ae0192e, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7832544317605676837, guid: e3fe794bbdd3f1746875485e9ae0192e, type: 3}
-      propertyPath: m_Color.a
-      value: 0.65882355
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

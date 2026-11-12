@@ -18,13 +18,13 @@ MonoBehaviour:
     deceleration: 3
     angularSpeed: 0.03
     shipSpeed: 35
-    windSpeed: 10
+    windSpeed: 5
     timeLimit: 10
   - acceleration: 5
     deceleration: 3
     angularSpeed: 0.02
     shipSpeed: 32
-    windSpeed: 12
+    windSpeed: 9
     timeLimit: 8
   - acceleration: 5
     deceleration: 3

@@ -36,16 +36,18 @@ public class Score_System : MonoBehaviour
     {
         if(currentDifficulty == DifficultyLevel.easy.ToString())
         {
-            previousHighestScore = UserDataManager.Instance.UserDetails.data.scoresByDifficulty.easy.score;
+            previousHighestScore = UserDataManager.Instance.UserDetails?.data?.scoresByDifficulty?.easy?.score?? 0;
         }
         else if(currentDifficulty == DifficultyLevel.medium.ToString())
         {
-            previousHighestScore = UserDataManager.Instance.UserDetails.data.scoresByDifficulty.medium.score;
+            previousHighestScore = UserDataManager.Instance.UserDetails?.data?.scoresByDifficulty?.medium?.score??0;
         }
         else if(currentDifficulty == DifficultyLevel.hard.ToString())
         {
-            previousHighestScore = UserDataManager.Instance.UserDetails.data.scoresByDifficulty.hard.score;
+            previousHighestScore = UserDataManager.Instance.UserDetails?.data?.scoresByDifficulty?.hard?.score??0;
         }
+        Debug.LogWarning($"{UserDataManager.Instance.UserDetails.data.username}\nCurrent Score : {previousHighestScore}");
+        
     }
 
     public void Set(int inx,float time = 0, Action onComplete = null)

@@ -163,8 +163,8 @@ public class GameTimer : MonoBehaviour
             if (currentTime > lastsecondOffBoarding)
             {
                 //addScorePositive();
-                Score_System.Instance.Set(1, Data.time);
-                lastsecondOffBoarding = currentTime;
+                // Score_System.Instance.Set(1, Data.time);  // Point get added every second through out the gameplay
+                // lastsecondOffBoarding = currentTime;
             }
             
            
@@ -213,7 +213,7 @@ public class GameTimer : MonoBehaviour
 
     void CheckSomethingAfterTimeout(float time)
     {
-        Score_System.Instance.Set(-1, Data.time);
+        // Score_System.Instance.Set(-1, Data.time); // point gets deducted every second when time passes the time-limit 
 
         if (time < 0)
         {

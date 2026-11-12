@@ -26,6 +26,9 @@ public class GamePopUp : MonoBehaviour
 
     [SerializeField] GameObject panel;
     [SerializeField] TMP_Text mWarn;
+    [SerializeField] GameObject finalScorePanel;
+    [SerializeField] TextMeshProUGUI finalScoreText;
+    [SerializeField] GameObject winEffect;
      
 
     bool isPanel = false;
@@ -39,6 +42,8 @@ public class GamePopUp : MonoBehaviour
     {
         yesBtn.interactable = true;
         noBtn.interactable = true;
+        finalScorePanel.SetActive(false);
+        winEffect.SetActive(false);
     }
     public async Task FinalPopUp(string message, Action onComplete = null)
     {
@@ -51,8 +56,16 @@ public class GamePopUp : MonoBehaviour
     }
     public void OffBoardingCompletePopUp(string message)
     {
-        panelFinal.SetActive(true);
-        mFinalText.text = message;
+        StartCoroutine(WinEffectDuration());
+        finalScorePanel.SetActive(true);
+        finalScoreText.text = message;
+    }
+
+    IEnumerator WinEffectDuration()
+    {
+        winEffect.SetActive(true);
+        yield return new WaitForSecondsRealtime(3f);
+        winEffect.SetActive(false);
     }
 
     public void PopStat(string message,float delay,Action onComplete = null)
@@ -132,5 +145,6 @@ public class GamePopUp : MonoBehaviour
     public void ClosePanel()
     {
         panelFinal.SetActive(false);
+        finalScorePanel.SetActive(false);
     }
 }

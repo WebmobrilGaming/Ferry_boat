@@ -266,6 +266,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8148152205771513581}
     m_Modifications:
+    - target: {fileID: 1632803786135563998, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -547.2
+      objectReference: {fileID: 0}
     - target: {fileID: 4371469605591930222, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
       propertyPath: m_Size
       value: 0.7646961
@@ -308,28 +312,28 @@ PrefabInstance:
       objectReference: {fileID: 743670476183385418}
     - target: {fileID: 6847385694834305734, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
       propertyPath: m_text
-      value: "<align=center><b><size=130%>GAME OBJECTIVE</size></b></align>\r\n\r\n<b>Score
-        Points By:</b>\r\n1. <b>LOADING</b> the best combination of passengers, cars,
-        and trucks onto the scow at Canada dock within the <color=#FFD700>two-minute</color>
-        time limit.\n\r\n2. <b>DRIVING</b> the <i>Marilyn M </i>ferry pulling the
-        scow across the St. Clair river without hitting another boat, freighter,
-        or sea wall, or running a ground on sand bar.\r\n\r\n3. <b>DOCKING AND UNLOADING</b>
+      value: "<align=center><b><size=130%>GAME OBJECTIVE</size></b></align>\r\n\r\n<b>Scoring:</b>\r\n1.
+        <b>LOADING</b> the best combination of passengers, cars, and trucks onto
+        the scow at Canada dock within the <color=#FFD700>two-minute</color> time
+        limit.\n\r\n2. <b>DRIVING</b> the <i>Marilyn M </i>ferry pulling the scow
+        across the St. Clair river without hitting another boat, freighter, or sea
+        wall, or running a ground on sand bar.\r\n\r\n3. <b>DOCKING AND UNLOADING</b>
         the ferry and scow at the American dock(shining oval circle in the water
-        under American flag pole) within the time limits for each difficulty level.\n\r\n  
+        under American flag pole) within the time limit for each difficulty level.\n\r\n  
         <color=#00FF00>EASY: 11 minutes</color>,\r\n   <color=#FFA500>MEDIUM: 9 minutes</color>,\r\n  
         <color=#FF5555>HARD: 7 minutes</color><i>).</i>\r\n\r\n<b>Challenges:</b>\r\n\u2022
         Total <color=#FFD700>2-minute</color> limit to load and unload.\r\n\u2022
         Each passenger \u2013 <color=#00FFAA><b>3 points</b></color> <i>(5 sec load
         time).</i>\r\n\u2022 Each car \u2013 <color=#00FFAA><b>15 points</b></color>
         <i>(30 sec load time).</i>\r\n\u2022 Each truck \u2013 <color=#00FFAA><b>30
-        points</b></color> <i>(60 sec load time).</i>\n\n\u2022 Gain one point  for
-        each second  under time allowed for each level of difficulty and loss a point
-        for each second allowed for  each level of difficulty\r\n\r\n<color=#FF0000><b>GAME
-        OVER:</b></color>\r\n\u2022 Hitting or being hit by a freighter or another
-        boat.\r\n\u2022 Running aground on the sand bar (in the middle of the river
-        left of the red buoy with the flashing light).\n\u2022 Once the designated
-        level time limit expires, the player receives a 1-point deduction for every
-        second spent in overtime.\n\\t\n"
+        points</b></color> <i>(60 sec load time).</i>\n\n\u2022 <color=#00FF00>Gain</color>
+        one point for each second UNDER the allowed time for each level of difficulty 
+        <b>and</b> <color=#FF5555>Lose</color> one point for each second OVER the
+        time allowed\r\n\r\n<color=#FF0000><b>GAME OVER:</b></color>\r\n\u2022 Hitting
+        or being hit by a freighter or another boat.\r\n\u2022 Running aground on
+        the sand bar (in the middle of the river left of the red buoy with the flashing
+        light).\n\u2022 Once the designated level time limit expires, the player
+        receives a 1-point deduction for every second spent in overtime.\n\\t\n"
       objectReference: {fileID: 0}
     - target: {fileID: 6856239873482185362, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
       propertyPath: m_AnchorMax.x
@@ -382,6 +386,10 @@ PrefabInstance:
     - target: {fileID: 8282078816332759309, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -606.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 8463810545548876954, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 8588887208225742288, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
       propertyPath: m_Enabled
@@ -500,9 +508,6 @@ PrefabInstance:
     - {fileID: 4506991547620224618, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8827076195913426142, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3679583832521744527}
     - targetCorrespondingSourceObject: {fileID: 2603492772116999760, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6117036305372926628}
@@ -518,6 +523,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1128938609033684342, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6149322652589963901}
+    - targetCorrespondingSourceObject: {fileID: 8827076195913426142, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3679583832521744527}
   m_SourcePrefab: {fileID: 100100000, guid: 5ced750a3d290d744b141735784b8a4f, type: 3}
 --- !u!1 &527478659401748111 stripped
 GameObject:
@@ -1156,7 +1164,7 @@ PrefabInstance:
 
         Time:  9mins
 
-        Wind:  20mph'
+        Wind:  9mph'
       objectReference: {fileID: 0}
     - target: {fileID: 8666709677996965608, guid: de3aebc74cd11534a862466d0d26acdc, type: 3}
       propertyPath: m_fontSize
@@ -1200,7 +1208,7 @@ PrefabInstance:
 
         Time:  7mins
 
-        Wind:  45 mph'
+        Wind:  14 mph'
       objectReference: {fileID: 0}
     - target: {fileID: 8764501032637102747, guid: de3aebc74cd11534a862466d0d26acdc, type: 3}
       propertyPath: m_fontSize
