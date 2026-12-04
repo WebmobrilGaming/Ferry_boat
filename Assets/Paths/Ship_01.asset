@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ship_01
   m_EditorClassIdentifier: Assembly-CSharp::PathData
   _waypoints:
-  - {x: -740.73083, y: -90, z: 1048.419}
+  - {x: -254.73083, y: -90, z: 4990.419}
   - {x: -1225.3901, y: -90, z: -3921.4863}
   - {x: -1345, y: -90, z: -8551}
   - {x: -11335, y: -90, z: 2572}

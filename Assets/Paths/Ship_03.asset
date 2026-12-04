@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PathData
   _waypoints:
   - {x: -100, y: -110, z: -3173}
-  - {x: 180, y: -110, z: 1983}
+  - {x: 243, y: -110, z: 1983}
   - {x: -3285, y: -110, z: 8236}
   - {x: -5001, y: -110, z: -7594}
   _loop: 1
