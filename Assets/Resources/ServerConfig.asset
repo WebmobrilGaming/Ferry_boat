@@ -36,4 +36,7 @@ MonoBehaviour:
   - configName: New_Dev
     baseURL: http://52.22.241.165:10021/api
     socketURL: 
-  selectedConfigIndex: 1
+  - configName: New_Dev2
+    baseURL: http://179.66.142.76:10021/api
+    socketURL: Socket URL
+  selectedConfigIndex: 2
