@@ -140,13 +140,12 @@ public class GameTimer : MonoBehaviour
 
             _running = true;
 
-            Debug.LogWarning("Timer Started");
+            Debug.LogWarning($"Timer Started : {timer}");
         }
     }
 
     private void Update()
     {
-       
         if (!IsInitialized && !enableScore) return;
         if (isLevelFinished) return;
         if (!_running) return;
@@ -155,7 +154,9 @@ public class GameTimer : MonoBehaviour
         timer -= Time.deltaTime;
         //timer = Mathf.Clamp(timer, 0, 660);
         Data.time = timer;
-        
+
+        Debug.Log($"Timer : {timer}");
+
         if (IsScore)
         {  
             TimeElapsedOffBoarding += Time.deltaTime;

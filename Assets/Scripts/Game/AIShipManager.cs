@@ -24,11 +24,13 @@ public class AIShipManager : MonoBehaviour
     private void OnEnable()
     {
         Act.EnableUser += EnableShipAction;
+        Act.EnableShip += EnableShip;   
     }
 
     private void OnDisable()
     {
         Act.EnableUser -= EnableShipAction;
+        Act.EnableShip -= EnableShip;
     }
 
     private void EnableShipAction(bool enable)
@@ -41,17 +43,29 @@ public class AIShipManager : MonoBehaviour
 
     public void SpawnShips()
     {
-        mShips.ForEach(sh => sh.SetActive(false));
+        if(level != DifficultyLevel.hard)
+         mShips.ForEach(sh =>  sh.SetActive(false));
+        else
+            mShips.Take(mShips.Count - 1).ToList().ForEach(sh => sh.SetActive(false));
 
         int count = level switch
         {
             DifficultyLevel.easy => 1,
             DifficultyLevel.medium => 2,
-            DifficultyLevel.hard =>3
+            DifficultyLevel.hard => 2
         };
+
         StartCoroutine(AiShipSpawnTime(count));
         // List<GameObject> ships = mShips.Take(count).ToList();
         // ships.ForEach(sh => sh.SetActive(true));
+
+        PathFollower pathFollower = mShips[0].GetComponent<PathFollower>();
+        pathFollower.TargetDuration = level == DifficultyLevel.easy ? 900f : 800f;
+    }
+
+    public void EnableShip(int index)
+    {
+        mShips[index].SetActive(true);
     }
 
     private DifficultyLevel GetDifficultyLevel()

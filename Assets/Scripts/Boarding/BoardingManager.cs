@@ -108,7 +108,7 @@ public class BoardingManager : MonoBehaviour,IBoardCal
         mTime.text = obj;
     }
 
-    private async void TimerEndAction()
+    private async void BoardEndAction()
     {
         mTime.text = "00:00 mins";
         GameStarted = true;
@@ -150,24 +150,25 @@ public class BoardingManager : MonoBehaviour,IBoardCal
                 //mTimer.Begin(120); // main game logic ,enable after final build
                 //mTime.text = mTimer.Display;
 
-                GameTimer.Instance.EnableTime();
 
                 PassengerBoarding(passengerCount, () =>
                 {
+                    Act.EnableShip?.Invoke(2);
+
                     CarBoarding(carCount, () =>
                     {
+        
                         TruckBoarding(truckCount, () =>
                         {
                             Score_System.Instance.Set(score);
                             Act.EnableUser(true);
 
-
-
                             GameCamController.Instance.EnableSecondCams(true);
 
                             currentboardData.vehicleDatas.ForEach(vehicle => vehicle.gameObject.SetActive(false));
 
-                            TimerEndAction(); 
+                            GameTimer.Instance.EnableTime();
+                            BoardEndAction();
                         });
                     });
                 });

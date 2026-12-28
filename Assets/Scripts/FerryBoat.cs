@@ -22,6 +22,8 @@ namespace  FerryBoat
 
             public static Action<bool> EnableUser;
 
+            public static Action<int> EnableShip;
+
             public static Action<string> ShowWarn;
         }
     }
