@@ -5,6 +5,7 @@ using DebugUtils;
 using Ferry.Loading;
 using FerryBoat.Actions;
 using FerryBoat.Store;
+using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -59,6 +60,17 @@ public class BoardingManager : MonoBehaviour,IBoardCal
         time = 0;
 
         _cts = new CancellationTokenSource();
+    }
+
+    private DifficultyLevel GetDifficultyLevel()
+    {
+        if (PlayerPrefs.HasKey("Settings"))
+        {
+            string json = PlayerPrefs.GetString("Settings");
+            var loaded = JsonConvert.DeserializeObject<SettingsData>(json);
+            return loaded.level;
+        }
+        return DifficultyLevel.easy;
     }
 
     private void OnEnable()
@@ -150,10 +162,12 @@ public class BoardingManager : MonoBehaviour,IBoardCal
                 //mTimer.Begin(120); // main game logic ,enable after final build
                 //mTime.text = mTimer.Display;
 
+            
 
                 PassengerBoarding(passengerCount, () =>
                 {
-                    Act.EnableShip?.Invoke(2);
+                    if(GetDifficultyLevel() == DifficultyLevel.hard)
+                      Act.EnableShip?.Invoke(2);
 
                     CarBoarding(carCount, () =>
                     {
@@ -200,6 +214,8 @@ public class BoardingManager : MonoBehaviour,IBoardCal
 
                 boardPlace.boatObj.SetActive(false);
                 boardPlace.boatObjOFF.SetActive(true);
+
+                GameTimer.Instance.StartTimerPositive();
 
                 PassengerOffBoarding(currentboardData.passengerData, () =>
                 {

@@ -46,8 +46,9 @@ public class GameTimer : MonoBehaviour
 
     private float timeoutElapsed;
     private int lastCheckedSecond;
-
     public bool IsScore = false;
+
+    public Action startPostive;
 
     private void Awake()
     {
@@ -158,7 +159,7 @@ public class GameTimer : MonoBehaviour
         Debug.Log($"Timer : {timer}");
 
         if (IsScore)
-        {  
+        {
             TimeElapsedOffBoarding += Time.deltaTime;
             int currentTime = Mathf.FloorToInt(TimeElapsedOffBoarding);
             if (currentTime > lastsecondOffBoarding)
@@ -167,14 +168,16 @@ public class GameTimer : MonoBehaviour
                 // Score_System.Instance.Set(1, Data.time);  // Point get added every second through out the gameplay
                 // lastsecondOffBoarding = currentTime;
             }
-            
-           
+
+
         }
 
         UpdateTimerUI();
 
         if (timer <= 0)
         {
+            StopTimerPositive();
+
             if (!isTimeOut)
             {
                 isTimeOut = true;
@@ -198,23 +201,36 @@ public class GameTimer : MonoBehaviour
                 CheckSomethingAfterTimeout(timer);
             }
 
-            return; 
+            return;
         }
 
-       
+
+        startPostive?.Invoke();
     }
 
-    private void addScorePositive()
+    public void StartTimerPositive()
     {
-        if (timer > 0)
+        startPostive = () =>
         {
-            AddScore(1);
-        }
+            if(timer <= 0) return;
+
+            Score_System.Instance.Set(1, Data.time);
+        };
+    }
+
+    public void StopTimerPositive()
+    {
+        startPostive = null;
+    }
+
+    public void AddScoreInSeconds()
+    {
+        Score_System.Instance.Set(1, Data.time);
     }
 
     void CheckSomethingAfterTimeout(float time)
     {
-        // Score_System.Instance.Set(-1, Data.time); // point gets deducted every second when time passes the time-limit 
+        Score_System.Instance.Set(-1, Data.time); // point gets deducted every second when time passes the time-limit 
 
         if (time < 0)
         {
